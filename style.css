@@ -698,16 +698,44 @@ footer.site-footer {display:grid;grid-template-columns:1fr auto 1fr;gap:26px;pad
 .socials a,#backTop {display:inline-flex;align-items:center;justify-content:center;border:1px solid #e5c69780;border-radius:50px;height:44px;color:inherit;background:transparent;transition:background .2s,color .2s}
 .socials a {width:44px}
 .socials svg {width:22px;height:22px}
-#backTop {justify-self:end;gap:12px;padding:0 19px;font-size:14px;cursor:pointer}
-#backTop span {font-size:20px}
-.socials a:hover,#backTop:hover {background:#f9edd7;color:var(--ink)}
-.credit {grid-column:1/-1;border-top:1px solid #e5c69740;padding-top:22px;color:#eee1d4;font-size:14px;line-height:1.7}
-.credit b {color:#f2ce93}
-.credit span:before {content:" · ";margin:0 6px}
-@media(max-width:850px){
-  footer.site-footer {grid-template-columns:1fr;justify-items:center;gap:18px;padding:32px 12px 22px}
-  .signature,#backTop {justify-self:center;text-align:center}
-  .credit {width:100%;padding-top:16px}
-  .credit span {display:block;font-size:13px}
-  .credit span:before {content:none}
+
+/* Side arrow and developer credit */
+.site-footer .socials { grid-column: 2; }
+#backTop {
+  position: absolute;
+  right: 5vw;
+  top: 0;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  background: #f7eacc;
+  border-color: #be955b;
+  box-shadow: 0 4px 15px #2c150f24;
+  color: #46291b;
+  cursor: pointer;
+}
+.socials a:hover, #backTop:hover { background: #f9edd7; color: var(--ink); }
+.credit {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  border-top: 1px solid #e5c69740;
+  padding-top: 22px;
+  font: 15px/1.5 Inter, sans-serif;
+}
+.credit b { color: #f1ce94; white-space: nowrap; }
+.credit svg { width: 24px; height: 16px; vertical-align: middle; margin-left: 4px; transform: translateY(-2px); }
+.credit span { color: #f1e3d6; font-size: 14px; }
+.credit span::before { content: "•"; margin-right: 16px; color: #f1ce94; }
+@media (max-width: 850px) {
+  footer.site-footer { grid-template-columns: 1fr; justify-items: center; gap: 18px; padding: 36px 12px 22px; }
+  .signature { justify-self: center; text-align: center; }
+  .site-footer .socials { grid-column: 1; }
+  .credit { width: 100%; padding-top: 16px; flex-direction: column; gap: 5px; font-size: 14px; }
+  .credit svg { width: 21px; }
+  .credit span { font-size: 13px; }
+  .credit span::before { content: none; }
 }

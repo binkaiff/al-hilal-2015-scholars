@@ -145,16 +145,10 @@
             <path d="M6 3l5 5-5 5" /></svg
         ></a>
       </nav>
-      <button id="share">
-        Share invite
-        <svg width="17" height="17" viewBox="0 0 18 18" aria-hidden="true">
-          <path
-            d="M2 16L16 2M5 2H16V13"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.5"
-          />
-        </svg>
+      <button id="share" type="button" aria-haspopup="dialog">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M7.7 10.6l7.6-4.2M7.7 13.4l7.6 4.2"/>
+        </svg> Invite friends
       </button>
       <button
         id="menu"
@@ -184,7 +178,6 @@
         <h1>2015 Scholars<br /><em>Reunion</em></h1>
         <div class="orn" aria-hidden="true">✦</div>
         <p>One school. One batch. Endless memories.</p>
-        <a class="cta" href="#reunion">Explore Reunion <span>↓</span></a>
       </section>
       <section id="school">
         <div class="seal reveal">
@@ -251,7 +244,7 @@
             Send us a school memory on Instagram. A nickname, a favourite
             teacher or a game at break time is a good place to start.
           </p>
-          <a href="https://www.instagram.com/2015_scholars_of_ahv/"
+          <a href="https://www.instagram.com/2015_scholars_of.ahv/"
             >Share a memory on Instagram ↗</a
           >
         </aside>
@@ -275,7 +268,7 @@
           </dl>
           <a
             class="updates"
-            href="https://www.instagram.com/2015_scholars_of_ahv/"
+            href="https://www.instagram.com/2015_scholars_of.ahv/"
             >Follow reunion updates ↗</a
           >
         </div>
@@ -358,19 +351,36 @@
           <div class="actions">
             <a
               class="cta"
-              href="https://www.instagram.com/2015_scholars_of_ahv/"
+              href="https://www.instagram.com/2015_scholars_of.ahv/"
               >Contact on Instagram ↗</a
             >
-            <button id="shareAgain">Share invitation ↗</button>
+            <button id="shareAgain" type="button" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M7.7 10.6l7.6-4.2M7.7 13.4l7.6 4.2"/>
+        </svg> Invite friends</button>
           </div>
         </div>
       </section>
     </main>
-    <footer>
-      <strong>2015 Scholars</strong
-      ><a href="https://www.instagram.com/2015_scholars_of_ahv/"
-        >@2015_scholars_of_ahv</a
-      ><a href="#home">Back to top ↑</a>
+    <footer class="site-footer">
+      <div class="signature">
+        <strong>2015 Scholars</strong>
+        <span>Al Hilal Vidyalaya</span>
+      </div>
+      <div class="socials">
+        <a href="https://www.instagram.com/2015_scholars_of.ahv/" target="_blank" rel="noopener noreferrer" aria-label="2015 Scholars on Instagram" title="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.5" r="1.2" fill="currentColor" stroke="none"/>
+          </svg>
+        </a>
+        <a id="whatsapp" href="https://wa.me/?text=Al%20Hilal%202015%20Scholars%20Reunion%20https%3A%2F%2Fal-hilal-2015-scholars.netlify.app%2F" target="_blank" rel="noopener noreferrer" aria-label="Share the reunion on WhatsApp" title="Share on WhatsApp">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M3 21l1.3-4.5a9.2 9.2 0 1 1 3.4 3.4Z"/>
+            <path stroke="none" fill="currentColor" d="M8 7q-1.6 1.4-.7 3.7 2.2 5 7.2 6 2.6.3 2.8-2.1l-2.9-1.5-1.2 1.4q-2.5-1.1-3.6-3.5l1.1-1.3L9.4 7Z"/>
+          </svg>
+        </a>
+      </div>
+      <button id="backTop" type="button">Back to top <span aria-hidden="true">↑</span></button>
+      <div class="credit">Designed &amp; developed by <b>Bin Kaiff</b> <span>Secretary of Eterna ’15</span></div>
     </footer>
     <dialog id="invite" aria-label="Share invitation">
       <button class="close" aria-label="Close">×</button>
@@ -384,6 +394,11 @@
     <script>
       const $ = (selector) => document.querySelector(selector);
 
+      $("#backTop").onclick = () => {
+        $(".logo").focus({preventScroll:true});
+        window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"});
+        if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+      };
       $(".close").onclick = () => $("#invite").close();
       $("#shareAgain").onclick = () => $("#share").click();
       const more = $("#more");
@@ -442,7 +457,7 @@
       });
       $("#share").onclick = () => {
         $("textarea").value =
-          "Join us for the Al Hilal Vidyalaya 2015 Scholars Reunion. Date and venue coming soon.\n\nOne school. One batch. Endless memories.\nhttps://www.instagram.com/2015_scholars_of_ahv/" +
+          "Join us for the Al Hilal Vidyalaya 2015 Scholars Reunion. Date and venue coming soon.\n\nOne school. One batch. Endless memories.\nhttps://www.instagram.com/2015_scholars_of.ahv/" +
           (location.protocol.startsWith("http")
             ? "\n" + location.href.split("#")[0]
             : "");
